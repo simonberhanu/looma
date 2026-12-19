@@ -1,0 +1,17 @@
+# Render Blueprint: New → Blueprint → pick this repo. Render prompts for the two Neon URLs.
+services:
+  - type: web
+    name: looma
+    runtime: docker
+    plan: free
+    region: oregon # next to Neon's aws-us-west-2
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL # Neon "main" branch, pooled connection string
+        sync: false
+      - key: DATABASE_URL_DIRECT # Neon "main" branch, direct (unpooled) connection string
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"

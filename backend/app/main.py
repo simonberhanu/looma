@@ -31,9 +31,14 @@ def create_app() -> FastAPI:
 
     @app.get("/api/health", tags=["health"])
     async def health() -> dict[str, str]:
+        """Liveness only: doesn't touch the database, so frequent checks let Neon scale to zero."""
+        return {"status": "ok"}
+
+    @app.get("/api/health/db", tags=["health"])
+    async def health_db() -> dict[str, str]:
         async with SessionLocal() as session:
             await session.execute(text("select 1"))
-        return {"status": "ok"}
+        return {"status": "ok", "database": "ok"}
 
     if settings.frontend_dist:
         _mount_spa(app, Path(settings.frontend_dist).resolve())

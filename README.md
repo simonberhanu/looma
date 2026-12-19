@@ -72,6 +72,24 @@ cd ../backend && FRONTEND_DIST=../frontend/dist uv run uvicorn app.main:app --ho
 
 FastAPI then serves both the API and the built app from one origin. Use `COOKIE_SECURE=true` behind HTTPS.
 
+## Deploy on Render
+
+The repo includes a `Dockerfile`, which builds the Vue app and serves it with the API from one service, and a `render.yaml` Blueprint.
+
+1. In Render, tap **+ New → Blueprint**, connect GitHub, and pick `simonberhanu/looma`.
+2. When asked, paste two strings from the Neon console (**looma → Connect**, branch **main**):
+   - `DATABASE_URL`: the pooled connection string.
+   - `DATABASE_URL_DIRECT`: the same with pooling off.
+
+   Render generates `SESSION_SECRET` for you.
+3. Apply. The first build takes a few minutes. The app is then live at `https://looma-….onrender.com`.
+
+On start, the container runs `alembic upgrade head` (a no-op while the schema is current), then uvicorn on `$PORT`.
+
+`/api/health` doesn't touch the database, so Neon can still scale to zero. `/api/health/db` checks the connection.
+
+On the free plan, the service sleeps after 15 idle minutes, so the first visit after that takes about a minute.
+
 ## Tests
 
 ```bash
