@@ -1,0 +1,116 @@
+/* Theme tokens. Diner jukebox is the default; dark and light are the original Looma neutrals.
+   Pillar "-ink" colors are the text-safe shades (WCAG AA on cards and tinted pills). */
+:root,
+[data-theme='jukebox'] {
+  --head: 'Lilita One', system-ui, sans-serif;
+  --head-w: 400;
+  --greet: 21px;
+  --body: 'Nunito', system-ui, sans-serif;
+  --logo: 'Lobster', cursive;
+  --logo-w: 400;
+  --bw: 2px;
+  --r: 14px;
+  --shadow: 4px 4px 0 #2b2a33;
+  --cardline: #2b2a33;
+  --navline: 2px solid #2b2a33;
+  --on-accent: #2b2a33;
+  --label-case: uppercase;
+  --label-track: 0.08em;
+  --pattern: repeating-linear-gradient(135deg, rgba(240, 194, 79, 0.22) 0 10px, transparent 10px 20px);
+  --bg: #fff1cc;
+  --card: #fffdf6;
+  --sheet: #fffdf6;
+  --line: rgba(43, 42, 51, 0.12);
+  --text: #2b2a33;
+  --muted: #5e5a66;
+  --track: rgba(43, 42, 51, 0.14);
+  --chip: #f7edd2;
+  --nav: rgba(255, 253, 246, 0.97);
+  --scrim: rgba(43, 42, 51, 0.45);
+  --sage: #6cccc4;
+  --sage-ink: #1f6f69;
+  --fit: #f6a08c;
+  --fit-ink: #a2452f;
+  --nut: #f0c24f;
+  --nut-ink: #85611a;
+  --sleep: #a3b1e8;
+  --sleep-ink: #45549c;
+  --danger: #a3343a;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --head: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --head-w: 600;
+  --greet: 18px;
+  --body: 'Inter', system-ui, sans-serif;
+  --logo: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --logo-w: 700;
+  --bw: 1px;
+  --r: 18px;
+  --shadow: none;
+  --cardline: rgba(255, 255, 255, 0.07);
+  --navline: 1px solid rgba(255, 255, 255, 0.07);
+  --on-accent: #ffffff;
+  --label-case: none;
+  --label-track: normal;
+  --pattern: none;
+  --bg: #121417;
+  --card: #1a1d22;
+  --sheet: #1c1f24;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f2f3f0;
+  --muted: #9aa0a6;
+  --track: rgba(255, 255, 255, 0.12);
+  --chip: #24282e;
+  --nav: rgba(20, 22, 26, 0.94);
+  --scrim: rgba(8, 9, 11, 0.62);
+  --sage: #4a7c6a;
+  --sage-ink: #76a08f;
+  --fit: #c97a57;
+  --fit-ink: #d08868;
+  --nut: #d4a259;
+  --nut-ink: #d4a259;
+  --sleep: #5c7394;
+  --sleep-ink: #8598b2;
+  --danger: #e58a8a;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --head: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --head-w: 600;
+  --greet: 18px;
+  --body: 'Inter', system-ui, sans-serif;
+  --logo: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --logo-w: 700;
+  --bw: 1px;
+  --r: 18px;
+  --shadow: none;
+  --cardline: rgba(24, 26, 31, 0.09);
+  --navline: 1px solid rgba(24, 26, 31, 0.09);
+  --on-accent: #ffffff;
+  --label-case: none;
+  --label-track: normal;
+  --pattern: none;
+  --bg: #f7f7f5;
+  --card: #ffffff;
+  --sheet: #ffffff;
+  --line: rgba(24, 26, 31, 0.09);
+  --text: #181a1f;
+  --muted: #5f646b;
+  --track: rgba(24, 26, 31, 0.12);
+  --chip: #eeeeea;
+  --nav: rgba(255, 255, 255, 0.96);
+  --scrim: rgba(24, 26, 31, 0.4);
+  --sage: #4a7c6a;
+  --sage-ink: #43705f;
+  --fit: #c97a57;
+  --fit-ink: #935a40;
+  --nut: #d4a259;
+  --nut-ink: #846437;
+  --sleep: #5c7394;
+  --sleep-ink: #536886;
+  --danger: #a3343a;
+  color-scheme: light;
+}
