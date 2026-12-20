@@ -1,0 +1,14 @@
+{
+  "name": "Looma",
+  "short_name": "Looma",
+  "description": "A calm habit tracker for fitness, nutrition and sleep.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF1CC",
+  "theme_color": "#FFF1CC",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/jukebox-light.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

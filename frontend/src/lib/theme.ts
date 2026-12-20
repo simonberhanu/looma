@@ -37,6 +37,8 @@ export function applyTheme(style: Style = themeState.style, appearance: Appearan
   root.dataset.style = style
   root.dataset.mode = mode
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR_COLOR[style][mode])
+  // The tab icon follows the theme too.
+  document.getElementById('favicon')?.setAttribute('href', `/icons/${style}-${mode}.svg`)
   localStorage.setItem(KEY, JSON.stringify({ style, appearance }))
 }
 
