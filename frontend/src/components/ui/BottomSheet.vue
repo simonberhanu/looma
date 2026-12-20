@@ -128,6 +128,29 @@ onBeforeUnmount(() => {
 h2 {
   font-size: 21px;
 }
+@media (min-width: 840px) {
+  .layer {
+    align-items: center;
+    padding: 24px;
+  }
+  .panel {
+    max-width: 480px;
+    max-height: 86vh;
+    border-radius: 20px;
+    border: var(--bw) solid var(--cardline);
+    box-shadow: var(--shadow);
+  }
+  .grabber {
+    display: none;
+  }
+  .head {
+    padding-top: 16px;
+  }
+  .sheet-enter-from .panel,
+  .sheet-leave-to .panel {
+    transform: translateY(14px) scale(0.97);
+  }
+}
 .sheet-enter-active .scrim {
   transition: opacity 260ms var(--ease);
 }

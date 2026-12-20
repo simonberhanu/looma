@@ -7,11 +7,12 @@ import SleepSheet from '../components/sheets/SleepSheet.vue'
 import FitnessCard from '../components/today/FitnessCard.vue'
 import NutritionCard from '../components/today/NutritionCard.vue'
 import SleepCard from '../components/today/SleepCard.vue'
+import TodayLog from '../components/today/TodayLog.vue'
 import WeekStrip from '../components/today/WeekStrip.vue'
 import AppIcon from '../components/ui/AppIcon.vue'
 import LoomaLogo from '../components/ui/LoomaLogo.vue'
 import ThemeToggle from '../components/ui/ThemeToggle.vue'
-import { greeting, shortDate, todayIso } from '../lib/dates'
+import { greeting, parseIso, shortDate, todayIso } from '../lib/dates'
 import { useToday } from '../stores/today'
 
 const today = useToday()
@@ -45,7 +46,10 @@ const water = (glasses: number) => act(() => today.setWater(glasses))
 
     <template v-if="today.data">
       <div class="greet rise" style="--i: 1">
-        <h1 v-if="today.isToday">{{ greeting() }}, {{ today.data.display_name }}</h1>
+        <div v-if="today.isToday" class="hello">
+          <h1>{{ greeting() }}, {{ today.data.display_name }}</h1>
+          <span class="date muted">{{ parseIso(today.data.date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) }}</span>
+        </div>
         <div v-else class="past">
           <h1>{{ shortDate(today.data.date) }}</h1>
           <button type="button" class="back" @click="today.load(todayIso())">Back to today</button>
@@ -58,9 +62,12 @@ const water = (glasses: number) => act(() => today.setWater(glasses))
 
       <WeekStrip class="rise" style="--i: 2" :week="today.data.week" :selected="today.data.date" @select="today.load" />
       <Transition name="shake"><p v-if="actionError" class="error-text" role="alert">{{ actionError }}</p></Transition>
-      <FitnessCard class="rise" style="--i: 3" :fitness="today.data.fitness" @open="sheet = 'activity'" />
-      <NutritionCard class="rise" style="--i: 4" :nutrition="today.data.nutrition" @open="sheet = 'meals'" @eat="eat" @water="water" />
-      <SleepCard class="rise" style="--i: 5" :sleep="today.data.sleep" @open="sheet = 'sleep'" />
+      <div class="pillars">
+        <FitnessCard class="rise" style="--i: 3" :fitness="today.data.fitness" @open="sheet = 'activity'" />
+        <NutritionCard class="rise" style="--i: 4" :nutrition="today.data.nutrition" @open="sheet = 'meals'" @eat="eat" @water="water" />
+        <SleepCard class="rise" style="--i: 5" :sleep="today.data.sleep" @open="sheet = 'sleep'" />
+      </div>
+      <TodayLog class="rise" style="--i: 6" :data="today.data" @open="sheet = $event" />
     </template>
 
     <div v-else-if="today.error" class="card state">
@@ -102,6 +109,57 @@ const water = (glasses: number) => act(() => today.setWater(glasses))
 }
 h1 {
   font-size: var(--greet);
+}
+.hello {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.date {
+  display: none;
+  font-size: 14px;
+}
+.pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+@media (min-width: 840px) {
+  .top {
+    display: none;
+  }
+  .today {
+    gap: 18px;
+  }
+  h1 {
+    font-size: calc(var(--greet) + 9px);
+  }
+  .date {
+    display: block;
+  }
+  .pillars {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+  }
+}
+/* Two columns: Nutrition (the tallest) spans both rows beside Fitness and Sleep. */
+@media (min-width: 980px) {
+  .pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pillars > :nth-child(2) {
+    grid-row: span 2;
+  }
+}
+@media (min-width: 1280px) {
+  .pillars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pillars > :nth-child(2) {
+    grid-row: auto;
+  }
 }
 .past {
   display: flex;

@@ -1,6 +1,8 @@
 # Looma
 
-A calm, mobile-first habit tracker for **fitness, nutrition and sleep**. It's styled in the *Diner jukebox* theme, with a dark mode.
+A calm habit tracker for **fitness, nutrition and sleep**. It's styled in the *Diner jukebox* theme, with a dark mode.
+
+It's built mobile-first. From 840 px wide it switches to a desktop layout: a sidebar, cards in columns, a "Logged today" panel, and centered dialogs instead of bottom sheets.
 
 Appearance can be Light, Dark or Auto (follows the device). Style can be Jukebox or Classic (the original Looma neutrals). Both are saved to your account and set under Profile. The moon/sun button on Today flips light and dark.
 

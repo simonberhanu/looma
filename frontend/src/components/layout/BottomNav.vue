@@ -19,6 +19,11 @@ const items: { to: string; label: string; icon: IconName }[] = [
 </template>
 
 <style scoped>
+@media (min-width: 840px) {
+  .nav {
+    display: none !important;
+  }
+}
 .nav {
   position: fixed;
   left: 0;

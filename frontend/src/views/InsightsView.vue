@@ -110,6 +110,7 @@ const charts = computed(() => {
     <p v-if="error" class="error-text" role="alert">{{ error }}</p>
 
     <template v-if="week">
+      <div class="charts">
       <section v-for="(c, ci) in charts" :key="c.key" class="card chart rise" :style="{ '--i': ci + 1 }">
         <div class="row">
           <span class="pillar-label" :style="{ color: c.ink }"><AppIcon :name="c.icon" :size="16" />{{ c.name }}</span>
@@ -119,6 +120,7 @@ const charts = computed(() => {
         <WeekBars :bars="c.bars" :goal="c.goal" :color="c.color" :selected="selected" @select="selected = $event" />
         <div class="row muted small num"><span>{{ c.hits }}</span><span>{{ c.delta }}</span></div>
       </section>
+      </div>
       <p class="muted foot rise" style="--i: 4">Dashed line is the daily goal. Tap a day to see all three pillars for it.</p>
     </template>
     <p v-else-if="!error" class="muted">Loading…</p>
@@ -153,6 +155,21 @@ h1 {
 }
 .chart {
   gap: 8px;
+}
+.charts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (min-width: 840px) {
+  .charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  h1 {
+    font-size: 32px;
+  }
 }
 .row {
   display: flex;

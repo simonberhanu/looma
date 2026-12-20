@@ -93,11 +93,17 @@ function onSaved() {
     <p v-if="error" class="error-text" role="alert">{{ error }}</p>
 
     <template v-if="week && reference">
-      <div class="letters rise" style="--i: 1" aria-hidden="true">
+      <div class="letters global rise" style="--i: 1" aria-hidden="true">
         <span v-for="d in week.days" :key="d.date" :class="{ now: d.is_today }">{{ dayLetter(d.date) }}</span>
       </div>
+      <div class="groups">
       <section v-for="(g, gi) in GROUPS" :key="g.name" class="card group rise" :style="{ '--i': gi + 2 }">
-        <span class="pillar-label" :style="{ color: g.ink }"><AppIcon :name="g.icon" :size="16" />{{ g.name }}</span>
+        <div class="ghead">
+          <span class="pillar-label" :style="{ color: g.ink }"><AppIcon :name="g.icon" :size="16" />{{ g.name }}</span>
+          <div class="letters inline" aria-hidden="true">
+            <span v-for="d in week.days" :key="d.date" :class="{ now: d.is_today }">{{ dayLetter(d.date) }}</span>
+          </div>
+        </div>
         <div v-for="h in g.habits" :key="h.key" class="habit">
           <div class="text">
             <span class="name">{{ h.name }}</span>
@@ -108,6 +114,7 @@ function onSaved() {
           </div>
         </div>
       </section>
+      </div>
       <div class="legend muted rise" style="--i: 5">
         <span><i class="dot met" style="--c: var(--muted)" />Goal met</span>
         <span><i class="dot missed" />Not met</span>
@@ -157,6 +164,40 @@ h1 {
 }
 .letters .now {
   color: var(--text);
+}
+.ghead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.letters.inline {
+  display: none;
+  margin: 0;
+  padding: 0;
+  align-self: center;
+}
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (min-width: 840px) {
+  .letters.global {
+    display: none;
+  }
+  .letters.inline {
+    display: grid;
+  }
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    align-items: start;
+    gap: 18px;
+  }
+  h1 {
+    font-size: 32px;
+  }
 }
 .group {
   padding-bottom: 4px;

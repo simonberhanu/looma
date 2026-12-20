@@ -72,6 +72,8 @@ async function signOut() {
   <main v-if="auth.user" class="profile">
     <header class="top rise"><h1>Profile</h1></header>
 
+    <div class="cols">
+    <div class="side">
     <section class="card identity rise" style="--i: 1">
       <div class="who">
         <span class="avatar" aria-hidden="true">{{ auth.user.display_name.slice(0, 1).toUpperCase() }}</span>
@@ -86,6 +88,8 @@ async function signOut() {
       </div>
     </section>
 
+    </div>
+    <div class="main">
     <h2 class="section-label rise" style="--i: 2">Preferences</h2>
     <section class="card list rise" style="--i: 3">
       <div class="row">
@@ -135,6 +139,8 @@ async function signOut() {
     <section class="card list rise" style="--i: 5">
       <button type="button" class="row link" @click="signOut"><span class="label">Sign out</span></button>
     </section>
+    </div>
+    </div>
 
     <TargetsSheet :open="editing" @close="editing = false" @saved="today.refresh()" />
   </main>
@@ -156,6 +162,34 @@ h1 {
 }
 .identity {
   gap: 16px;
+}
+.cols,
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (min-width: 840px) {
+  .profile {
+    max-width: 920px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: 24px;
+  }
+  .side {
+    position: sticky;
+    top: 36px;
+    padding-top: 30px;
+  }
+  .main .section-label:first-child {
+    margin-top: 0;
+  }
+  h1 {
+    font-size: 32px;
+  }
 }
 .who {
   display: flex;
