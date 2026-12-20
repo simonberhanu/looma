@@ -50,7 +50,7 @@ onBeforeUnmount(() => {
 
 <template>
   <Teleport to="body">
-    <Transition name="sheet">
+    <Transition name="sheet" :duration="{ enter: 340, leave: 200 }">
       <div v-if="open" class="layer">
         <button class="scrim" type="button" tabindex="-1" aria-label="Close" @click="emit('close')" />
         <section ref="panel" class="panel" role="dialog" aria-modal="true" :aria-labelledby="titleId">
@@ -128,20 +128,29 @@ onBeforeUnmount(() => {
 h2 {
   font-size: 21px;
 }
-.sheet-enter-active,
-.sheet-leave-active {
-  transition: opacity 0.2s ease;
+.sheet-enter-active .scrim {
+  transition: opacity 260ms var(--ease);
 }
-.sheet-enter-active .panel,
+.sheet-leave-active .scrim {
+  transition: opacity 200ms var(--ease);
+}
+.sheet-enter-active .panel {
+  transition:
+    transform 340ms var(--ease-out),
+    opacity 200ms var(--ease);
+}
 .sheet-leave-active .panel {
-  transition: transform 0.25s ease;
+  transition:
+    transform 200ms var(--ease),
+    opacity 200ms var(--ease);
 }
-.sheet-enter-from,
-.sheet-leave-to {
+.sheet-enter-from .scrim,
+.sheet-leave-to .scrim {
   opacity: 0;
 }
 .sheet-enter-from .panel,
 .sheet-leave-to .panel {
-  transform: translateY(40px);
+  opacity: 0;
+  transform: translateY(64px);
 }
 </style>

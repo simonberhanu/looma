@@ -32,7 +32,8 @@ const slotName = (slot: string) => slot[0]!.toUpperCase() + slot.slice(1)
       </div>
     </div>
 
-    <div class="row">
+    <Transition name="fade" mode="out-in">
+    <div :key="next?.id ?? 'none'" class="row">
       <template v-if="next">
         <div class="meal">
           <span class="muted small">Up next · planned {{ next.slot }}</span>
@@ -52,6 +53,7 @@ const slotName = (slot: string) => slot[0]!.toUpperCase() + slot.slice(1)
         </button>
       </template>
     </div>
+    </Transition>
 
     <div class="row">
       <div class="drops" role="img" :aria-label="`${n.water_glasses} of ${n.water_target} glasses of water`">
@@ -132,6 +134,11 @@ h2 {
   background: transparent;
   border: 1px solid var(--line);
   color: var(--sage-ink);
+}
+.drop {
+  transition:
+    fill 220ms var(--ease),
+    transform 220ms var(--ease-out);
 }
 .drops {
   display: flex;

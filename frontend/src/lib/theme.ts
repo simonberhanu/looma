@@ -7,6 +7,8 @@ const BAR_COLOR: Record<Style, Record<'light' | 'dark', string>> = {
   classic: { light: '#F7F7F5', dark: '#121417' },
 }
 const media = window.matchMedia('(prefers-color-scheme: dark)')
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+let crossfade: number | undefined
 
 function stored(): { style: Style; appearance: Appearance } {
   try {
@@ -27,6 +29,11 @@ export function applyTheme(style: Style = themeState.style, appearance: Appearan
   const mode = appearance === 'auto' ? (media.matches ? 'dark' : 'light') : appearance
   Object.assign(themeState, { style, appearance, mode })
   const root = document.documentElement
+  if (!reducedMotion.matches && (root.dataset.style !== style || root.dataset.mode !== mode)) {
+    root.classList.add('theming')
+    window.clearTimeout(crossfade)
+    crossfade = window.setTimeout(() => root.classList.remove('theming'), 350)
+  }
   root.dataset.style = style
   root.dataset.mode = mode
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR_COLOR[style][mode])

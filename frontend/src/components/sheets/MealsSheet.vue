@@ -7,6 +7,7 @@ import { useToday } from '../../stores/today'
 import ProgressBar from '../charts/ProgressBar.vue'
 import AppIcon from '../ui/AppIcon.vue'
 import BottomSheet from '../ui/BottomSheet.vue'
+import SegmentedControl from '../ui/SegmentedControl.vue'
 
 const props = defineProps<{ open: boolean }>()
 const emit = defineEmits<{ close: [] }>()
@@ -40,6 +41,14 @@ const totals = computed(() => {
   }
 })
 const label = (s: MealSlot) => SLOTS.find((x) => x.id === s)!.label
+const tabs = computed(() => [
+  { value: 'day' as const, label: today.isToday ? 'Today' : shortDate(today.selected) },
+  { value: 'next' as const, label: `Plan ${today.isToday ? 'tomorrow' : shortDate(nextDate.value)}` },
+])
+const STATUSES: { value: MealStatus; label: string }[] = [
+  { value: 'eaten', label: 'Eaten' },
+  { value: 'planned', label: 'Planned' },
+]
 
 async function loadNext() {
   try {
@@ -108,10 +117,7 @@ const remove = (m: Meal) =>
       <span class="pillar-label" style="color: var(--nut-ink)"><AppIcon name="nutrition" :size="16" />Nutrition</span>
     </template>
 
-    <div class="segmented" role="group" aria-label="Day">
-      <button type="button" :aria-pressed="tab === 'day'" @click="tab = 'day'">{{ today.isToday ? 'Today' : shortDate(today.selected) }}</button>
-      <button type="button" :aria-pressed="tab === 'next'" @click="tab = 'next'">Plan {{ today.isToday ? 'tomorrow' : shortDate(nextDate) }}</button>
-    </div>
+    <SegmentedControl v-model="tab" :options="tabs" label="Day" />
 
     <div v-if="n" class="totals num">
       <div class="total">
@@ -126,7 +132,7 @@ const remove = (m: Meal) =>
       </div>
     </div>
 
-    <ul v-if="meals.length" class="list">
+    <TransitionGroup v-if="meals.length" tag="ul" name="list" class="list">
       <li v-for="m in meals" :key="m.id">
         <button
           v-if="tab === 'day'"
@@ -136,7 +142,7 @@ const remove = (m: Meal) =>
           :aria-label="m.status === 'eaten' ? `Mark ${m.name} as not eaten` : `Mark ${m.name} as eaten`"
           @click="toggle(m)"
         >
-          <AppIcon name="check" :stroke="2.6" />
+          <Transition name="pop" mode="out-in"><AppIcon :key="m.status" name="check" :stroke="2.6" /></Transition>
         </button>
         <div class="item">
           <span class="muted small">{{ label(m.slot) }}{{ m.status === 'planned' ? ' · planned' : '' }}</span>
@@ -145,7 +151,7 @@ const remove = (m: Meal) =>
         </div>
         <button type="button" class="icon-btn ghost" :aria-label="`Delete ${m.name}`" @click="remove(m)"><AppIcon name="trash" :size="16" /></button>
       </li>
-    </ul>
+    </TransitionGroup>
     <p v-else class="muted empty">{{ tab === 'day' ? 'Nothing logged yet.' : 'No meals planned yet.' }}</p>
 
     <form class="form" @submit.prevent="add">
@@ -158,12 +164,9 @@ const remove = (m: Meal) =>
         <label class="field">Calories (kcal)<input v-model.number="calories" type="number" inputmode="numeric" min="0" max="5000" placeholder="0" /></label>
         <label class="field">Protein (g)<input v-model.number="protein" type="number" inputmode="numeric" min="0" max="500" placeholder="0" /></label>
       </div>
-      <div v-if="tab === 'day'" class="segmented" role="group" aria-label="Status">
-        <button type="button" :aria-pressed="status === 'eaten'" @click="status = 'eaten'">Eaten</button>
-        <button type="button" :aria-pressed="status === 'planned'" @click="status = 'planned'">Planned</button>
-      </div>
-      <p v-if="error" class="error-text" role="alert">{{ error }}</p>
-      <button class="btn-primary" type="submit" :disabled="busy"><AppIcon name="plus" />{{ tab === 'day' ? (status === 'eaten' ? 'Log meal' : 'Plan meal') : 'Plan meal' }}</button>
+      <SegmentedControl v-if="tab === 'day'" v-model="status" :options="STATUSES" label="Status" />
+      <Transition name="shake"><p v-if="error" class="error-text" role="alert">{{ error }}</p></Transition>
+      <button class="btn-primary" type="submit" :disabled="busy" :aria-busy="busy"><span v-if="busy" class="spinner" aria-hidden="true" /><AppIcon v-else name="plus" />{{ tab === 'day' ? (status === 'eaten' ? 'Log meal' : 'Plan meal') : 'Plan meal' }}</button>
     </form>
   </BottomSheet>
 </template>
@@ -192,12 +195,14 @@ const remove = (m: Meal) =>
   color: var(--muted);
 }
 .list {
+  position: relative;
   list-style: none;
   margin: 0;
   padding: 0;
   border-top: 1px solid var(--line);
 }
 .list li {
+  background: var(--sheet);
   display: flex;
   align-items: center;
   gap: 12px;

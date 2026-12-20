@@ -2,12 +2,19 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import LoomaLogo from '../components/ui/LoomaLogo.vue'
+import SegmentedControl from '../components/ui/SegmentedControl.vue'
 import ThemeToggle from '../components/ui/ThemeToggle.vue'
 import { useAuth } from '../stores/auth'
 
+type Mode = 'signin' | 'signup'
+const MODES: { value: Mode; label: string }[] = [
+  { value: 'signin', label: 'Sign in' },
+  { value: 'signup', label: 'Create account' },
+]
+
 const auth = useAuth()
 const router = useRouter()
-const mode = ref<'signin' | 'signup'>('signin')
+const mode = ref<Mode>('signin')
 const name = ref('')
 const email = ref('')
 const password = ref('')
@@ -36,25 +43,31 @@ async function submit() {
 <template>
   <main class="auth">
     <ThemeToggle class="corner" />
-    <div class="brand">
+    <div class="brand rise">
       <LoomaLogo :size="44" />
       <p class="muted tagline">Calm daily habits for movement, food and rest.</p>
     </div>
 
-    <section class="card panel">
-      <div class="segmented" role="group" aria-label="Account">
-        <button type="button" :aria-pressed="mode === 'signin'" @click="mode = 'signin'">Sign in</button>
-        <button type="button" :aria-pressed="mode === 'signup'" @click="mode = 'signup'">Create account</button>
-      </div>
+    <section class="card panel rise" style="--i: 2">
+      <SegmentedControl v-model="mode" :options="MODES" label="Account" />
       <form class="form" @submit.prevent="submit">
-        <label v-if="mode === 'signup'" class="field">Your name<input v-model="name" type="text" required maxlength="40" autocomplete="given-name" /></label>
+        <Transition name="collapse">
+          <div v-if="mode === 'signup'" class="collapse">
+            <label class="field">Your name<input v-model="name" type="text" required maxlength="40" autocomplete="given-name" /></label>
+          </div>
+        </Transition>
         <label class="field">Email<input v-model="email" type="email" required autocomplete="email" /></label>
         <label class="field">
           Password
-          <input v-model="password" type="password" required minlength="1" :autocomplete="mode === 'signin' ? 'current-password' : 'new-password'" />
+          <input v-model="password" type="password" required :autocomplete="mode === 'signin' ? 'current-password' : 'new-password'" />
         </label>
-        <p v-if="error" class="error-text" role="alert">{{ error }}</p>
-        <button class="btn-primary" type="submit" :disabled="busy">{{ mode === 'signin' ? 'Sign in' : 'Create account' }}</button>
+        <Transition name="shake">
+          <p v-if="error" class="error-text" role="alert">{{ error }}</p>
+        </Transition>
+        <button class="btn-primary" type="submit" :disabled="busy" :aria-busy="busy">
+          <span v-if="busy" class="spinner" aria-hidden="true" />
+          {{ busy ? (mode === 'signin' ? 'Signing in…' : 'Creating account…') : mode === 'signin' ? 'Sign in' : 'Create account' }}
+        </button>
       </form>
     </section>
   </main>
@@ -87,6 +100,7 @@ async function submit() {
   gap: 18px;
 }
 .form {
+  --collapse-gap: 14px;
   display: flex;
   flex-direction: column;
   gap: 14px;

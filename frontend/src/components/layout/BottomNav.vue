@@ -47,8 +47,20 @@ const items: { to: string; label: string; icon: IconName }[] = [
   font-weight: 600;
   text-decoration: none;
 }
+.item {
+  transition: color 200ms var(--ease);
+}
+.item svg {
+  transition: transform 220ms var(--ease-out);
+}
+.item:active svg {
+  transform: scale(0.88);
+}
 .item.active {
   color: var(--sage-ink);
   font-weight: 800;
+}
+.item.active svg {
+  transform: translateY(-2px);
 }
 </style>

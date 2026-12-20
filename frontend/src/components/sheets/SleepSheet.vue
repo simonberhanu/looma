@@ -123,8 +123,8 @@ async function remove() {
         <div class="qrow muted"><span>How rested you feel</span><span>{{ rested === null ? 'skipped' : `${preview.rested} / 20` }}</span></div>
       </div>
 
-      <p v-if="error" class="error-text" role="alert">{{ error }}</p>
-      <button class="btn-primary" type="submit" :disabled="busy || !valid">Save sleep</button>
+      <Transition name="shake"><p v-if="error" class="error-text" role="alert">{{ error }}</p></Transition>
+      <button class="btn-primary" type="submit" :disabled="busy || !valid" :aria-busy="busy"><span v-if="busy" class="spinner" aria-hidden="true" />Save sleep</button>
       <button v-if="sleep?.session" class="btn-secondary" type="button" @click="remove">Delete this night</button>
     </form>
   </BottomSheet>

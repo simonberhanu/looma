@@ -27,7 +27,9 @@ function label(d: WeekDay, selected: string) {
     >
       <span class="letter">{{ dayLetter(d.date) }}</span>
       <span class="dot" :class="{ done: d.checked_in, future: d.is_future, selected: d.date === selected }">
-        <AppIcon v-if="d.checked_in" name="check" :size="16" :stroke="2.8" />
+        <Transition name="pop">
+          <AppIcon v-if="d.checked_in" name="check" :size="16" :stroke="2.8" />
+        </Transition>
       </span>
     </button>
   </div>
@@ -60,6 +62,10 @@ function label(d: WeekDay, selected: string) {
   color: var(--text);
 }
 .dot {
+  transition:
+    background-color 220ms var(--ease),
+    border-color 220ms var(--ease),
+    box-shadow 220ms var(--ease);
   width: 32px;
   height: 32px;
   border-radius: 50%;

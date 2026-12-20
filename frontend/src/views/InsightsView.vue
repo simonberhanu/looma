@@ -96,11 +96,13 @@ const charts = computed(() => {
 
 <template>
   <main class="insights">
-    <header class="top">
+    <header class="top rise">
       <h1>Insights</h1>
       <div class="picker num">
         <button type="button" class="icon-btn ghost" aria-label="Previous week" @click="move(-1)"><AppIcon name="left" /></button>
-        <span class="range" aria-live="polite">{{ weekRange(start) }}</span>
+        <Transition name="fade" mode="out-in">
+          <span :key="start" class="range" aria-live="polite">{{ weekRange(start) }}</span>
+        </Transition>
         <button type="button" class="icon-btn ghost" aria-label="Next week" :disabled="isCurrent" @click="move(1)"><AppIcon name="right" /></button>
       </div>
     </header>
@@ -108,7 +110,7 @@ const charts = computed(() => {
     <p v-if="error" class="error-text" role="alert">{{ error }}</p>
 
     <template v-if="week">
-      <section v-for="c in charts" :key="c.key" class="card chart">
+      <section v-for="(c, ci) in charts" :key="c.key" class="card chart rise" :style="{ '--i': ci + 1 }">
         <div class="row">
           <span class="pillar-label" :style="{ color: c.ink }"><AppIcon :name="c.icon" :size="16" />{{ c.name }}</span>
           <span class="muted small num">{{ c.summary }}</span>
@@ -117,7 +119,7 @@ const charts = computed(() => {
         <WeekBars :bars="c.bars" :goal="c.goal" :color="c.color" :selected="selected" @select="selected = $event" />
         <div class="row muted small num"><span>{{ c.hits }}</span><span>{{ c.delta }}</span></div>
       </section>
-      <p class="muted foot">Dashed line is the daily goal. Tap a day to see all three pillars for it.</p>
+      <p class="muted foot rise" style="--i: 4">Dashed line is the daily goal. Tap a day to see all three pillars for it.</p>
     </template>
     <p v-else-if="!error" class="muted">Loading…</p>
   </main>

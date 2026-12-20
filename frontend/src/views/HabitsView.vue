@@ -82,7 +82,7 @@ function onSaved() {
 
 <template>
   <main class="habits">
-    <header class="top">
+    <header class="top rise">
       <div>
         <h1>Habits</h1>
         <p v-if="week" class="muted num sub">{{ weekRange(week.start) }} · {{ totals.met }} of {{ totals.counted }} goals met</p>
@@ -93,10 +93,10 @@ function onSaved() {
     <p v-if="error" class="error-text" role="alert">{{ error }}</p>
 
     <template v-if="week && reference">
-      <div class="letters" aria-hidden="true">
+      <div class="letters rise" style="--i: 1" aria-hidden="true">
         <span v-for="d in week.days" :key="d.date" :class="{ now: d.is_today }">{{ dayLetter(d.date) }}</span>
       </div>
-      <section v-for="g in GROUPS" :key="g.name" class="card group">
+      <section v-for="(g, gi) in GROUPS" :key="g.name" class="card group rise" :style="{ '--i': gi + 2 }">
         <span class="pillar-label" :style="{ color: g.ink }"><AppIcon :name="g.icon" :size="16" />{{ g.name }}</span>
         <div v-for="h in g.habits" :key="h.key" class="habit">
           <div class="text">
@@ -108,7 +108,7 @@ function onSaved() {
           </div>
         </div>
       </section>
-      <div class="legend muted">
+      <div class="legend muted rise" style="--i: 5">
         <span><i class="dot met" style="--c: var(--muted)" />Goal met</span>
         <span><i class="dot missed" />Not met</span>
         <span><i class="dot pending" style="--c: var(--muted)" />Today, in progress</span>
@@ -186,6 +186,9 @@ h1 {
   font-size: 12px;
 }
 .dot {
+  transition:
+    background-color 220ms var(--ease),
+    border-color 220ms var(--ease);
   display: inline-block;
   width: 12px;
   height: 12px;

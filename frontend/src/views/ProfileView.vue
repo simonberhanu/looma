@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import type { Appearance, Style } from '../api/types'
 import TargetsSheet from '../components/sheets/TargetsSheet.vue'
 import AppIcon from '../components/ui/AppIcon.vue'
+import SegmentedControl from '../components/ui/SegmentedControl.vue'
 import { browserTimeZone } from '../lib/dates'
 import { themeState } from '../lib/theme'
 import { useAuth } from '../stores/auth'
@@ -21,14 +22,14 @@ onMounted(() => {
   if (!today.data) today.load()
 })
 
-const APPEARANCES: { id: Appearance; label: string }[] = [
-  { id: 'light', label: 'Light' },
-  { id: 'dark', label: 'Dark' },
-  { id: 'auto', label: 'Auto' },
+const APPEARANCES: { value: Appearance; label: string }[] = [
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+  { value: 'auto', label: 'Auto' },
 ]
-const STYLES: { id: Style; label: string }[] = [
-  { id: 'jukebox', label: 'Jukebox' },
-  { id: 'classic', label: 'Classic' },
+const STYLES: { value: Style; label: string }[] = [
+  { value: 'jukebox', label: 'Jukebox' },
+  { value: 'classic', label: 'Classic' },
 ]
 
 async function setTheme(patch: { theme?: Style; appearance?: Appearance }) {
@@ -69,9 +70,9 @@ async function signOut() {
 
 <template>
   <main v-if="auth.user" class="profile">
-    <header class="top"><h1>Profile</h1></header>
+    <header class="top rise"><h1>Profile</h1></header>
 
-    <section class="card identity">
+    <section class="card identity rise" style="--i: 1">
       <div class="who">
         <span class="avatar" aria-hidden="true">{{ auth.user.display_name.slice(0, 1).toUpperCase() }}</span>
         <div class="names">
@@ -85,26 +86,28 @@ async function signOut() {
       </div>
     </section>
 
-    <h2 class="section-label">Preferences</h2>
-    <section class="card list">
+    <h2 class="section-label rise" style="--i: 2">Preferences</h2>
+    <section class="card list rise" style="--i: 3">
       <div class="row">
         <div class="stack">
           <span id="appearance-label" class="label">Appearance</span>
           <span v-if="themeState.appearance === 'auto'" class="muted small">Following your device · {{ themeState.mode }}</span>
         </div>
-        <div class="segmented" role="group" aria-labelledby="appearance-label">
-          <button v-for="a in APPEARANCES" :key="a.id" type="button" :aria-pressed="themeState.appearance === a.id" @click="setTheme({ appearance: a.id })">
-            {{ a.label }}
-          </button>
-        </div>
+        <SegmentedControl
+          :model-value="themeState.appearance"
+          :options="APPEARANCES"
+          labelledby="appearance-label"
+          @update:model-value="(v) => setTheme({ appearance: v })"
+        />
       </div>
       <div class="row">
         <span id="style-label" class="label">Style</span>
-        <div class="segmented" role="group" aria-labelledby="style-label">
-          <button v-for="s in STYLES" :key="s.id" type="button" :aria-pressed="themeState.style === s.id" @click="setTheme({ theme: s.id })">
-            {{ s.label }}
-          </button>
-        </div>
+        <SegmentedControl
+          :model-value="themeState.style"
+          :options="STYLES"
+          labelledby="style-label"
+          @update:model-value="(v) => setTheme({ theme: v })"
+        />
       </div>
       <form class="row" @submit.prevent="saveName">
         <label class="label" for="display-name">Name</label>
@@ -125,11 +128,11 @@ async function signOut() {
         <button v-if="zoneDiffers" type="button" class="btn-secondary" @click="update({ timezone: deviceZone }, 'Time zone updated')">Use {{ deviceZone }}</button>
       </div>
     </section>
-    <p v-if="saved" class="muted small" role="status">{{ saved }}</p>
-    <p v-if="error" class="error-text" role="alert">{{ error }}</p>
+    <Transition name="fade"><p v-if="saved" class="muted small" role="status">{{ saved }}</p></Transition>
+    <Transition name="shake"><p v-if="error" class="error-text" role="alert">{{ error }}</p></Transition>
 
-    <h2 class="section-label">Account</h2>
-    <section class="card list">
+    <h2 class="section-label rise" style="--i: 4">Account</h2>
+    <section class="card list rise" style="--i: 5">
       <button type="button" class="row link" @click="signOut"><span class="label">Sign out</span></button>
     </section>
 

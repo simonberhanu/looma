@@ -116,8 +116,9 @@ async function save() {
         @inc="step(def, 1)"
       />
     </div>
-    <p v-if="error" class="error-text" role="alert">{{ error }}</p>
-    <button class="btn-primary num" type="button" :disabled="busy || !original" @click="save">
+    <Transition name="shake"><p v-if="error" class="error-text" role="alert">{{ error }}</p></Transition>
+    <button class="btn-primary num" type="button" :disabled="busy || !original" :aria-busy="busy" @click="save">
+      <span v-if="busy" class="spinner" aria-hidden="true" />
       {{ changes ? `Save ${changes} ${changes === 1 ? 'change' : 'changes'} · from today` : 'Save targets' }}
     </button>
   </BottomSheet>

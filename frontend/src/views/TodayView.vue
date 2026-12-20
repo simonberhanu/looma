@@ -35,7 +35,7 @@ const water = (glasses: number) => act(() => today.setWater(glasses))
 
 <template>
   <main class="today">
-    <header class="top">
+    <header class="top rise">
       <LoomaLogo />
       <div class="actions">
         <ThemeToggle />
@@ -44,7 +44,7 @@ const water = (glasses: number) => act(() => today.setWater(glasses))
     </header>
 
     <template v-if="today.data">
-      <div class="greet">
+      <div class="greet rise" style="--i: 1">
         <h1 v-if="today.isToday">{{ greeting() }}, {{ today.data.display_name }}</h1>
         <div v-else class="past">
           <h1>{{ shortDate(today.data.date) }}</h1>
@@ -56,11 +56,11 @@ const water = (glasses: number) => act(() => today.setWater(glasses))
         </span>
       </div>
 
-      <WeekStrip :week="today.data.week" :selected="today.data.date" @select="today.load" />
-      <p v-if="actionError" class="error-text" role="alert">{{ actionError }}</p>
-      <FitnessCard :fitness="today.data.fitness" @open="sheet = 'activity'" />
-      <NutritionCard :nutrition="today.data.nutrition" @open="sheet = 'meals'" @eat="eat" @water="water" />
-      <SleepCard :sleep="today.data.sleep" @open="sheet = 'sleep'" />
+      <WeekStrip class="rise" style="--i: 2" :week="today.data.week" :selected="today.data.date" @select="today.load" />
+      <Transition name="shake"><p v-if="actionError" class="error-text" role="alert">{{ actionError }}</p></Transition>
+      <FitnessCard class="rise" style="--i: 3" :fitness="today.data.fitness" @open="sheet = 'activity'" />
+      <NutritionCard class="rise" style="--i: 4" :nutrition="today.data.nutrition" @open="sheet = 'meals'" @eat="eat" @water="water" />
+      <SleepCard class="rise" style="--i: 5" :sleep="today.data.sleep" @open="sheet = 'sleep'" />
     </template>
 
     <div v-else-if="today.error" class="card state">

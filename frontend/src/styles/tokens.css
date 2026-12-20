@@ -12,6 +12,11 @@
   --bw: 2px;
   --r: 14px;
   --shadow: 4px 4px 0 #2b2a33;
+  /* Buttons press into their offset shadow and lift out of it on hover. */
+  --press: translate(2px, 2px);
+  --shadow-press: 2px 2px 0 #2b2a33;
+  --lift: translate(-1px, -1px);
+  --shadow-lift: 5px 5px 0 #2b2a33;
   --cardline: #2b2a33;
   --navline: 2px solid #2b2a33;
   --on-accent: #2b2a33;
@@ -43,6 +48,8 @@
 /* Diner jukebox after dark: same fonts, outlines and stripes on a deep teal. */
 [data-style='jukebox'][data-mode='dark'] {
   --shadow: 4px 4px 0 #0b1416;
+  --shadow-press: 2px 2px 0 #0b1416;
+  --shadow-lift: 5px 5px 0 #0b1416;
   --cardline: rgba(255, 241, 204, 0.24);
   --navline: 2px solid rgba(255, 241, 204, 0.24);
   --on-accent: #172427;
@@ -80,6 +87,10 @@
   --bw: 1px;
   --r: 18px;
   --shadow: none;
+  --press: scale(0.97);
+  --shadow-press: none;
+  --lift: translateY(-1px);
+  --shadow-lift: none;
   --cardline: rgba(24, 26, 31, 0.09);
   --navline: 1px solid rgba(24, 26, 31, 0.09);
   --on-accent: #ffffff;

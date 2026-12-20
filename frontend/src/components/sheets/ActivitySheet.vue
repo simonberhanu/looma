@@ -60,7 +60,7 @@ async function remove(id: string) {
       <ProgressBar :value="fitness.minutes / fitness.target" color="var(--fit)" />
     </div>
 
-    <ul v-if="fitness?.activities.length" class="list">
+    <TransitionGroup v-if="fitness?.activities.length" tag="ul" name="list" class="list">
       <li v-for="a in fitness.activities" :key="a.id">
         <div class="item">
           <span class="name">{{ a.title }}</span>
@@ -68,7 +68,7 @@ async function remove(id: string) {
         </div>
         <button type="button" class="icon-btn ghost" :aria-label="`Delete ${a.title}`" @click="remove(a.id)"><AppIcon name="trash" :size="16" /></button>
       </li>
-    </ul>
+    </TransitionGroup>
 
     <form class="form" @submit.prevent="add">
       <span id="kind-label" class="section-label">Add activity</span>
@@ -84,8 +84,10 @@ async function remove(id: string) {
         </div>
       </div>
       <label class="field">Name (optional)<input v-model="title" type="text" maxlength="80" :placeholder="`e.g. Evening ${kindLabel.toLowerCase()}`" /></label>
-      <p v-if="error" class="error-text" role="alert">{{ error }}</p>
-      <button class="btn-primary num" type="submit" :disabled="busy">Add {{ minutes }} min · {{ kindLabel }}</button>
+      <Transition name="shake"><p v-if="error" class="error-text" role="alert">{{ error }}</p></Transition>
+      <button class="btn-primary num" type="submit" :disabled="busy" :aria-busy="busy">
+        <span v-if="busy" class="spinner" aria-hidden="true" />Add {{ minutes }} min · {{ kindLabel }}
+      </button>
     </form>
   </BottomSheet>
 </template>
@@ -102,12 +104,14 @@ async function remove(id: string) {
   font-size: 13px;
 }
 .list {
+  position: relative;
   list-style: none;
   margin: 0;
   padding: 0;
   border-top: 1px solid var(--line);
 }
 .list li {
+  background: var(--sheet);
   display: flex;
   align-items: center;
   gap: 12px;
