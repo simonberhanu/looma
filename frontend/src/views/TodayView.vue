@@ -10,6 +10,7 @@ import SleepCard from '../components/today/SleepCard.vue'
 import WeekStrip from '../components/today/WeekStrip.vue'
 import AppIcon from '../components/ui/AppIcon.vue'
 import LoomaLogo from '../components/ui/LoomaLogo.vue'
+import ThemeToggle from '../components/ui/ThemeToggle.vue'
 import { greeting, shortDate, todayIso } from '../lib/dates'
 import { useToday } from '../stores/today'
 
@@ -36,7 +37,10 @@ const water = (glasses: number) => act(() => today.setWater(glasses))
   <main class="today">
     <header class="top">
       <LoomaLogo />
-      <RouterLink to="/profile" class="icon-btn ghost settings" aria-label="Settings"><AppIcon name="settings" :size="22" :stroke="1.6" /></RouterLink>
+      <div class="actions">
+        <ThemeToggle />
+        <RouterLink to="/profile" class="icon-btn ghost settings" aria-label="Settings"><AppIcon name="settings" :size="22" :stroke="1.6" /></RouterLink>
+      </div>
     </header>
 
     <template v-if="today.data">
@@ -82,6 +86,10 @@ const water = (glasses: number) => act(() => today.setWater(glasses))
   align-items: center;
   justify-content: space-between;
   min-height: 44px;
+}
+.actions {
+  display: flex;
+  gap: 4px;
 }
 .settings {
   color: var(--text);

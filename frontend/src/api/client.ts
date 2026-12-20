@@ -7,7 +7,6 @@ import type {
   MealStatus,
   SleepSession,
   Targets,
-  Theme,
   Today,
   User,
 } from './types'
@@ -59,10 +58,17 @@ const q = (date: string) => `?date=${encodeURIComponent(date)}`
 export const api = {
   me: () => request<User>('GET', '/auth/me'),
   login: (email: string, password: string) => request<User>('POST', '/auth/login', { email, password }),
-  register: (body: { email: string; password: string; display_name: string; timezone: string }) =>
+  register: (body: {
+    email: string
+    password: string
+    display_name: string
+    timezone: string
+    theme: User['theme']
+    appearance: User['appearance']
+  }) =>
     request<User>('POST', '/auth/register', body),
   logout: () => request<void>('POST', '/auth/logout'),
-  updateMe: (patch: Partial<Pick<User, 'display_name' | 'timezone' | 'theme'>> & { theme?: Theme }) =>
+  updateMe: (patch: Partial<Pick<User, 'display_name' | 'timezone' | 'theme' | 'appearance'>>) =>
     request<User>('PATCH', '/me', patch),
 
   today: (date?: string) => request<Today>('GET', `/today${date ? q(date) : ''}`),

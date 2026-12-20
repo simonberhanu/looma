@@ -1,7 +1,8 @@
-/* Theme tokens. Diner jukebox is the default; dark and light are the original Looma neutrals.
-   Pillar "-ink" colors are the text-safe shades (WCAG AA on cards and tinted pills). */
+/* Theme tokens: a style (data-style: jukebox | classic) in a mode (data-mode: light | dark).
+   Diner jukebox light is the default. Pillar "-ink" colors are the text-safe shades
+   (WCAG AA on cards, chips and tinted pills). */
 :root,
-[data-theme='jukebox'] {
+[data-style='jukebox'] {
   --head: 'Lilita One', system-ui, sans-serif;
   --head-w: 400;
   --greet: 21px;
@@ -39,45 +40,37 @@
   color-scheme: light;
 }
 
-[data-theme='dark'] {
-  --head: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --head-w: 600;
-  --greet: 18px;
-  --body: 'Inter', system-ui, sans-serif;
-  --logo: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --logo-w: 700;
-  --bw: 1px;
-  --r: 18px;
-  --shadow: none;
-  --cardline: rgba(255, 255, 255, 0.07);
-  --navline: 1px solid rgba(255, 255, 255, 0.07);
-  --on-accent: #ffffff;
-  --label-case: none;
-  --label-track: normal;
-  --pattern: none;
-  --bg: #121417;
-  --card: #1a1d22;
-  --sheet: #1c1f24;
-  --line: rgba(255, 255, 255, 0.08);
-  --text: #f2f3f0;
-  --muted: #9aa0a6;
-  --track: rgba(255, 255, 255, 0.12);
-  --chip: #24282e;
-  --nav: rgba(20, 22, 26, 0.94);
-  --scrim: rgba(8, 9, 11, 0.62);
-  --sage: #4a7c6a;
-  --sage-ink: #76a08f;
-  --fit: #c97a57;
-  --fit-ink: #d08868;
-  --nut: #d4a259;
-  --nut-ink: #d4a259;
-  --sleep: #5c7394;
-  --sleep-ink: #8598b2;
-  --danger: #e58a8a;
+/* Diner jukebox after dark: same fonts, outlines and stripes on a deep teal. */
+[data-style='jukebox'][data-mode='dark'] {
+  --shadow: 4px 4px 0 #0b1416;
+  --cardline: rgba(255, 241, 204, 0.24);
+  --navline: 2px solid rgba(255, 241, 204, 0.24);
+  --on-accent: #172427;
+  --pattern: repeating-linear-gradient(135deg, rgba(240, 194, 79, 0.05) 0 10px, transparent 10px 20px);
+  --bg: #172427;
+  --card: #1f3034;
+  --sheet: #223539;
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #fdf6ec;
+  --muted: #a9bdbb;
+  --track: rgba(255, 255, 255, 0.14);
+  --chip: #2a3e42;
+  --nav: rgba(31, 48, 52, 0.96);
+  --scrim: rgba(5, 10, 11, 0.6);
+  --sage: #7fd8cf;
+  --sage-ink: #8fe0d8;
+  --fit: #f7a893;
+  --fit-ink: #f9b8a6;
+  --nut: #f2c760;
+  --nut-ink: #f2c760;
+  --sleep: #aebbf0;
+  --sleep-ink: #bcc7f4;
+  --danger: #f2a0a0;
   color-scheme: dark;
 }
 
-[data-theme='light'] {
+/* Classic: the original Looma neutrals. */
+[data-style='classic'] {
   --head: 'Plus Jakarta Sans', system-ui, sans-serif;
   --head-w: 600;
   --greet: 18px;
@@ -113,4 +106,42 @@
   --sleep-ink: #536886;
   --danger: #a3343a;
   color-scheme: light;
+}
+
+[data-style='classic'][data-mode='dark'] {
+  --head: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --head-w: 600;
+  --greet: 18px;
+  --body: 'Inter', system-ui, sans-serif;
+  --logo: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --logo-w: 700;
+  --bw: 1px;
+  --r: 18px;
+  --shadow: none;
+  --cardline: rgba(255, 255, 255, 0.07);
+  --navline: 1px solid rgba(255, 255, 255, 0.07);
+  --on-accent: #ffffff;
+  --label-case: none;
+  --label-track: normal;
+  --pattern: none;
+  --bg: #121417;
+  --card: #1a1d22;
+  --sheet: #1c1f24;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f2f3f0;
+  --muted: #9aa0a6;
+  --track: rgba(255, 255, 255, 0.12);
+  --chip: #24282e;
+  --nav: rgba(20, 22, 26, 0.94);
+  --scrim: rgba(8, 9, 11, 0.62);
+  --sage: #4a7c6a;
+  --sage-ink: #76a08f;
+  --fit: #c97a57;
+  --fit-ink: #d08868;
+  --nut: #d4a259;
+  --nut-ink: #d4a259;
+  --sleep: #5c7394;
+  --sleep-ink: #8598b2;
+  --danger: #e58a8a;
+  color-scheme: dark;
 }

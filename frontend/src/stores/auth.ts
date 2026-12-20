@@ -1,8 +1,8 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { api, ApiError } from '../api/client'
-import type { User } from '../api/types'
-import { applyTheme, storedTheme } from '../lib/theme'
+import type { Appearance, Style, User } from '../api/types'
+import { applyTheme, themeState } from '../lib/theme'
 import { browserTimeZone } from '../lib/dates'
 
 export const useAuth = defineStore('auth', () => {
@@ -12,7 +12,7 @@ export const useAuth = defineStore('auth', () => {
 
   function setUser(next: User | null) {
     user.value = next
-    applyTheme(next?.theme ?? storedTheme())
+    if (next) applyTheme(next.theme, next.appearance)
   }
 
   function load(): Promise<void> {
@@ -34,7 +34,17 @@ export const useAuth = defineStore('auth', () => {
   }
 
   async function register(displayName: string, email: string, password: string) {
-    setUser(await api.register({ email, password, display_name: displayName, timezone: browserTimeZone() }))
+    // Keep whatever style and mode were picked on the sign-in screen.
+    setUser(
+      await api.register({
+        email,
+        password,
+        display_name: displayName,
+        timezone: browserTimeZone(),
+        theme: themeState.style,
+        appearance: themeState.appearance,
+      }),
+    )
   }
 
   async function logout() {
@@ -46,9 +56,22 @@ export const useAuth = defineStore('auth', () => {
     setUser(await api.updateMe(patch))
   }
 
+  /** Applies right away; saved to the account when signed in (reverted if that fails). */
+  async function setTheme(patch: { theme?: Style; appearance?: Appearance }) {
+    const previous = { style: themeState.style, appearance: themeState.appearance }
+    applyTheme(patch.theme ?? previous.style, patch.appearance ?? previous.appearance)
+    if (!user.value) return
+    try {
+      await update(patch)
+    } catch (e) {
+      applyTheme(previous.style, previous.appearance)
+      throw e
+    }
+  }
+
   function signedOut() {
     user.value = null
   }
 
-  return { user, ready, load, login, register, logout, update, signedOut }
+  return { user, ready, load, login, register, logout, update, setTheme, signedOut }
 })

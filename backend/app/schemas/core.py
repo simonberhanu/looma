@@ -6,7 +6,8 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, EmailStr, Field, fiel
 
 from app.core.dates import is_valid_timezone
 
-Theme = Literal["jukebox", "dark", "light"]
+Theme = Literal["jukebox", "classic"]
+Appearance = Literal["light", "dark", "auto"]
 ActivityKind = Literal["yoga", "cardio", "strength", "walk", "other"]
 MealSlot = Literal["breakfast", "lunch", "dinner", "snack"]
 MealStatus = Literal["planned", "eaten"]
@@ -30,6 +31,8 @@ class RegisterIn(BaseModel):
     password: str = Field(min_length=8, max_length=200)
     display_name: str = Field(min_length=1, max_length=40)
     timezone: str = "UTC"
+    theme: Theme = "jukebox"
+    appearance: Appearance = "light"
 
     _tz = field_validator("timezone")(_check_tz)
 
@@ -45,12 +48,14 @@ class UserOut(ORM):
     display_name: str
     timezone: str
     theme: Theme
+    appearance: Appearance
 
 
 class MePatch(BaseModel):
     display_name: str | None = Field(default=None, min_length=1, max_length=40)
     timezone: str | None = None
     theme: Theme | None = None
+    appearance: Appearance | None = None
 
     @field_validator("timezone")
     @classmethod

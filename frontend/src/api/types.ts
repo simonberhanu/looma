@@ -1,6 +1,7 @@
 // Mirrors backend/app/schemas. Keep in sync (or generate from /api/openapi.json).
 
-export type Theme = 'jukebox' | 'dark' | 'light'
+export type Style = 'jukebox' | 'classic'
+export type Appearance = 'light' | 'dark' | 'auto'
 export type ActivityKind = 'yoga' | 'cardio' | 'strength' | 'walk' | 'other'
 export type MealSlot = 'breakfast' | 'lunch' | 'dinner' | 'snack'
 export type MealStatus = 'planned' | 'eaten'
@@ -11,7 +12,8 @@ export interface User {
   email: string
   display_name: string
   timezone: string
-  theme: Theme
+  theme: Style
+  appearance: Appearance
 }
 
 export interface Targets {

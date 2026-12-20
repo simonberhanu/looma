@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import LoomaLogo from '../components/ui/LoomaLogo.vue'
+import ThemeToggle from '../components/ui/ThemeToggle.vue'
 import { useAuth } from '../stores/auth'
 
 const auth = useAuth()
@@ -34,6 +35,7 @@ async function submit() {
 
 <template>
   <main class="auth">
+    <ThemeToggle class="corner" />
     <div class="brand">
       <LoomaLogo :size="44" />
       <p class="muted tagline">Calm daily habits for movement, food and rest.</p>
@@ -59,6 +61,11 @@ async function submit() {
 </template>
 
 <style scoped>
+.corner {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: 16px;
+}
 .auth {
   display: flex;
   flex-direction: column;

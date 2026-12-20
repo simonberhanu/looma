@@ -15,7 +15,7 @@ async def test_register_login_logout(client):
     assert (await client.post("/api/v1/auth/register", json=body)).status_code == 201
     assert (await client.post("/api/v1/auth/register", json=body)).status_code == 409
     me = (await client.get("/api/v1/auth/me")).json()
-    assert me["email"] == "sam@example.com" and me["theme"] == "jukebox"
+    assert me["email"] == "sam@example.com" and (me["theme"], me["appearance"]) == ("jukebox", "light")
 
     await client.post("/api/v1/auth/logout")
     client.cookies.clear()
@@ -104,3 +104,21 @@ async def test_rejects_bad_input(client, user):
     r = await client.put(f"/api/v1/sleep/{d}", json={"bed_at": now.isoformat(), "wake_at": (now - timedelta(hours=1)).isoformat()})
     assert r.status_code == 422
     assert (await client.patch("/api/v1/me", json={"timezone": "Mars/Olympus"})).status_code == 422
+    assert (await client.patch("/api/v1/me", json={"appearance": "sepia"})).status_code == 422
+    assert (await client.patch("/api/v1/me", json={"theme": "dark"})).status_code == 422
+
+
+async def test_sign_up_keeps_chosen_appearance(client):
+    client.cookies.clear()
+    body = {"email": "night@example.com", "password": "correct horse", "display_name": "Nia", "appearance": "dark"}
+    r = await client.post("/api/v1/auth/register", json=body)
+    assert (r.json()["theme"], r.json()["appearance"]) == ("jukebox", "dark")
+
+
+async def test_style_and_appearance_are_saved(client, user):
+    r = await client.patch("/api/v1/me", json={"appearance": "dark"})
+    assert (r.json()["theme"], r.json()["appearance"]) == ("jukebox", "dark")
+    r = await client.patch("/api/v1/me", json={"theme": "classic", "appearance": "auto"})
+    assert (r.json()["theme"], r.json()["appearance"]) == ("classic", "auto")
+    me = (await client.get("/api/v1/auth/me")).json()
+    assert (me["theme"], me["appearance"]) == ("classic", "auto")

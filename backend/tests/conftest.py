@@ -26,14 +26,15 @@ async def _reset_schema() -> None:
 
     from app.core.db import async_url_and_args
 
-    migration = importlib.import_module("0001_initial")
+    migrations = [importlib.import_module(p.stem) for p in sorted((ROOT / "alembic" / "versions").glob("0*.py"))]
     url, args = async_url_and_args(TEST_DATABASE_URL)
     engine = create_async_engine(url, poolclass=NullPool, connect_args=args)
     async with engine.begin() as conn:
         await conn.execute(text("DROP SCHEMA public CASCADE"))
         await conn.execute(text("CREATE SCHEMA public"))
-        for statement in migration.STATEMENTS:
-            await conn.execute(text(statement))
+        for migration in migrations:
+            for statement in migration.STATEMENTS:
+                await conn.execute(text(statement))
     await engine.dispose()
 
 

@@ -15,7 +15,8 @@ class User(IdMixin, Base):
     password_hash: Mapped[str] = mapped_column(Text)
     display_name: Mapped[str] = mapped_column(Text)
     timezone: Mapped[str] = mapped_column(Text, server_default="UTC")
-    theme: Mapped[str] = mapped_column(Text, server_default="jukebox")
+    theme: Mapped[str] = mapped_column(Text, server_default="jukebox")  # style: jukebox | classic
+    appearance: Mapped[str] = mapped_column(Text, server_default="light")  # light | dark | auto
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
 

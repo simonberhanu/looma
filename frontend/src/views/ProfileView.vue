@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import type { Theme } from '../api/types'
+import type { Appearance, Style } from '../api/types'
 import TargetsSheet from '../components/sheets/TargetsSheet.vue'
 import AppIcon from '../components/ui/AppIcon.vue'
 import { browserTimeZone } from '../lib/dates'
+import { themeState } from '../lib/theme'
 import { useAuth } from '../stores/auth'
 import { useToday } from '../stores/today'
 
@@ -20,11 +21,25 @@ onMounted(() => {
   if (!today.data) today.load()
 })
 
-const THEMES: { id: Theme; label: string }[] = [
-  { id: 'jukebox', label: 'Jukebox' },
-  { id: 'dark', label: 'Dark' },
+const APPEARANCES: { id: Appearance; label: string }[] = [
   { id: 'light', label: 'Light' },
+  { id: 'dark', label: 'Dark' },
+  { id: 'auto', label: 'Auto' },
 ]
+const STYLES: { id: Style; label: string }[] = [
+  { id: 'jukebox', label: 'Jukebox' },
+  { id: 'classic', label: 'Classic' },
+]
+
+async function setTheme(patch: { theme?: Style; appearance?: Appearance }) {
+  error.value = ''
+  saved.value = ''
+  try {
+    await auth.setTheme(patch)
+  } catch (e) {
+    error.value = (e as Error).message
+  }
+}
 const deviceZone = browserTimeZone()
 const zoneDiffers = computed(() => auth.user && auth.user.timezone !== deviceZone)
 
@@ -73,16 +88,21 @@ async function signOut() {
     <h2 class="section-label">Preferences</h2>
     <section class="card list">
       <div class="row">
-        <span id="theme-label" class="label">Theme</span>
-        <div class="segmented" role="group" aria-labelledby="theme-label">
-          <button
-            v-for="t in THEMES"
-            :key="t.id"
-            type="button"
-            :aria-pressed="auth.user.theme === t.id"
-            @click="update({ theme: t.id }, `${t.label} theme on`)"
-          >
-            {{ t.label }}
+        <div class="stack">
+          <span id="appearance-label" class="label">Appearance</span>
+          <span v-if="themeState.appearance === 'auto'" class="muted small">Following your device · {{ themeState.mode }}</span>
+        </div>
+        <div class="segmented" role="group" aria-labelledby="appearance-label">
+          <button v-for="a in APPEARANCES" :key="a.id" type="button" :aria-pressed="themeState.appearance === a.id" @click="setTheme({ appearance: a.id })">
+            {{ a.label }}
+          </button>
+        </div>
+      </div>
+      <div class="row">
+        <span id="style-label" class="label">Style</span>
+        <div class="segmented" role="group" aria-labelledby="style-label">
+          <button v-for="s in STYLES" :key="s.id" type="button" :aria-pressed="themeState.style === s.id" @click="setTheme({ theme: s.id })">
+            {{ s.label }}
           </button>
         </div>
       </div>

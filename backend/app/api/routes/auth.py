@@ -35,6 +35,8 @@ async def register(body: RegisterIn, response: Response, db: DbDep) -> User:
         password_hash=hash_password(body.password),
         display_name=body.display_name.strip(),
         timezone=body.timezone,
+        theme=body.theme,
+        appearance=body.appearance,
     )
     db.add(user)
     await db.flush()

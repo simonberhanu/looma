@@ -15,11 +15,11 @@ import { createPinia } from 'pinia'
 import { createApp } from 'vue'
 import App from './App.vue'
 import { setUnauthorizedHandler } from './api/client'
-import { applyTheme, storedTheme } from './lib/theme'
+import { applyTheme } from './lib/theme'
 import router from './router'
 import { useAuth } from './stores/auth'
 
-applyTheme(storedTheme())
+applyTheme()
 
 const app = createApp(App)
 app.use(createPinia())

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="jukebox">
+<html lang="en" data-style="jukebox" data-mode="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -7,6 +7,16 @@
     <meta name="description" content="Looma — a calm habit tracker for fitness, nutrition and sleep." />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Looma</title>
+    <script>
+      // Set the saved style and mode before first paint, so dark devices don't flash light.
+      try {
+        var t = JSON.parse(localStorage.getItem('looma-theme-v2') || '{}')
+        var a = t.appearance || 'light'
+        var dark = a === 'dark' || (a === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.style = t.style === 'classic' ? 'classic' : 'jukebox'
+        document.documentElement.dataset.mode = dark ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="app"></div>

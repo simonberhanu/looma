@@ -1,6 +1,8 @@
 # Looma
 
-A calm, mobile-first habit tracker for **fitness, nutrition and sleep**. It's styled in the *Diner jukebox* theme, with the original dark and light themes one tap away.
+A calm, mobile-first habit tracker for **fitness, nutrition and sleep**. It's styled in the *Diner jukebox* theme, with a dark mode.
+
+Appearance can be Light, Dark or Auto (follows the device). Style can be Jukebox or Classic (the original Looma neutrals). Both are saved to your account and set under Profile. The moon/sun button on Today flips light and dark.
 
 - **Frontend:** Vue 3 + TypeScript + Vite, Pinia, Vue Router. Charts are hand-drawn SVG, with no chart library.
 - **Backend:** FastAPI, SQLAlchemy 2 (async) + asyncpg, Alembic, Pydantic v2.
@@ -15,11 +17,11 @@ looma/
 │   │   ├── schemas/         request/response models
 │   │   ├── services/        targets, scoring rules, daily totals, Today/Insights builders
 │   │   └── api/routes/      auth + profile, logs (fitness/nutrition/sleep), views
-│   ├── alembic/             migrations (0001_initial is applied on Neon main + dev)
+│   ├── alembic/             migrations (applied on every deploy)
 │   └── tests/               pytest against a disposable Postgres
 └── frontend/                Vue app
     └── src/
-        ├── styles/          theme tokens (jukebox / dark / light) and base styles
+        ├── styles/          theme tokens (jukebox | classic, light | dark) and base styles
         ├── api/             typed fetch client
         ├── stores/          auth + Today
         ├── components/      layout, ui, charts, today cards, sheets
@@ -47,7 +49,7 @@ Then run:
 
 ```bash
 uv sync
-uv run alembic upgrade head   # no-op today: the schema is already on Neon
+uv run alembic upgrade head   # brings your Neon branch up to date
 uv run uvicorn app.main:app --reload --port 8000
 ```
 
